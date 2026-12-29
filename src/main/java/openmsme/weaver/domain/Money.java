@@ -33,7 +33,16 @@ public final class Money {
         if (rupees.scale() > 2) {
             throw new IllegalArgumentException("amount \"" + text.trim() + "\" has more than two decimal places (paise)");
         }
-        return rupees.movePointRight(2).longValueExact();
+        return toPaise(rupees.movePointRight(2));
+    }
+
+    /** A whole-paise BigDecimal to long, refusing (not crashing on) a figure too large to hold. */
+    private static long toPaise(BigDecimal wholePaise) {
+        try {
+            return wholePaise.longValueExact();
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("that figure is too large to record");
+        }
     }
 
     /** A measured quantity (metres of cloth, kg or hanks of yarn) as an exact decimal. Must be &gt; 0. */
@@ -83,13 +92,13 @@ public final class Money {
 
     /** Multiplies a quantity by a paise-per-unit rate and rounds to whole paise (HALF_UP). */
     public static long times(BigDecimal quantity, long ratePaise) {
-        return quantity.multiply(BigDecimal.valueOf(ratePaise)).setScale(0, ROUNDING).longValueExact();
+        return toPaise(quantity.multiply(BigDecimal.valueOf(ratePaise)).setScale(0, ROUNDING));
     }
 
     /** A percentage of a paise base, rounded to whole paise (HALF_UP). The rate may be fractional, e.g. 7.5. */
     public static long percentOf(long basePaise, BigDecimal ratePercent) {
-        return BigDecimal.valueOf(basePaise).multiply(ratePercent)
-                .divide(BigDecimal.valueOf(100)).setScale(0, ROUNDING).longValueExact();
+        return toPaise(BigDecimal.valueOf(basePaise).multiply(ratePercent)
+                .divide(BigDecimal.valueOf(100)).setScale(0, ROUNDING));
     }
 
     /** Paise as rupees with Indian digit grouping and two decimals, e.g. 10000050 to "1,00,000.50". */

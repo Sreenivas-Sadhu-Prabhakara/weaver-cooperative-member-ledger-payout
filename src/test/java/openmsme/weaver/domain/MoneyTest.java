@@ -50,6 +50,17 @@ class MoneyTest {
     }
 
     @Test
+    void refusesFiguresTooLargeToHoldInsteadOfCrashing() {
+        // A validly-typed but gigantic figure must surface as a refusal the API turns into a 400,
+        // never an uncaught ArithmeticException that drops the request. (attack: very large)
+        assertThrows(IllegalArgumentException.class, () -> Money.rupeesToPaise("100000000000000000"));
+        assertThrows(IllegalArgumentException.class,
+                () -> Money.times(new BigDecimal("99999999999999999"), 99999));
+        assertThrows(IllegalArgumentException.class,
+                () -> Money.percentOf(Long.MAX_VALUE, new BigDecimal("200")));
+    }
+
+    @Test
     void quantityMustBePositive() {
         assertEquals(new BigDecimal("12.5"), Money.quantity("12.5"));
         assertEquals(new BigDecimal("1000"), Money.quantity("1,000"));
