@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Weaver Cooperative Member Ledger &amp; Payout · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Weaver Cooperative Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Handloom · cooperative society · India</p>
+    <h1>Weaver cooperative member ledger &amp; payout</h1>
+    <p class="lede">One append-only account book for every weaver in the society — share capital, yarn issued, cloth collected and graded, cash advances, dividend, and the net amount due. Each member's passbook and balances are worked out by replaying the entries, never from a stored total, and the whole ledger is hash-chained so a figure changed outside this tool is caught.</p>
+    <div class="who">
+      <span class="pill">Primary &amp; apex handloom weaver cooperatives</span>
+      <span class="pill reg">Cooperative Societies Act audit · NHDC yarn supply</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <p class="note" id="chain-note" hidden></p>
+
+  <section class="panel">
+    <h2>Members</h2>
+    <p class="hint">Each weaver is one member, identified by a membership number. Entries reference that number, never a typed name, so one weaver can never split into two accounts. <span id="member-count"></span></p>
+    <div class="tablewrap"><table class="board stack" id="members"></table></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="new-member">Add member</button></div>
+  </section>
+
+  <section class="panel" id="member-form-panel" hidden>
+    <h2 id="member-form-title">Add member</h2>
+    <form id="member-form" class="grid2">
+      <div class="field"><label for="m-id">Membership number <span class="hint">leave blank to auto-number</span></label><input type="text" id="m-id" name="id"></div>
+      <div class="field"><label for="m-name">Name</label><input type="text" id="m-name" name="name" required></div>
+      <div class="field"><label for="m-join">Date of joining</label><input type="date" id="m-join" name="joinDate"></div>
+      <div class="field"><label for="m-note">Note <span class="hint">village, loom number, contact</span></label><input type="text" id="m-note" name="note"></div>
+      <div class="field check" id="m-active-field" hidden><label><input type="checkbox" id="m-active" name="active" checked> Active member</label></div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="member-save">Save member</button></div>
+    </form>
+  </section>
+
+  <section class="panel" id="member-panel" hidden>
+    <div class="result-primary" id="verdict"></div>
+
+    <h3>Account summary</h3>
+    <div class="totals" id="totals"></div>
+
+    <h2>Record a transaction</h2>
+    <p class="hint">Every entry is permanent. A mistake is corrected by reversing the entry, not by editing it. Recording date is taken automatically; the event date is the day the thing actually happened.</p>
+    <form id="txn-form" class="grid3">
+      <div class="field"><label for="t-kind">What happened</label>
+        <select id="t-kind" name="kind"></select></div>
+
+      <div class="field txn-grp" data-grp="amount"><label for="f-amount" id="f-amount-label">Amount (₹)</label><input type="text" id="f-amount" inputmode="decimal" placeholder="e.g. 500 or 1,00,000.50"></div>
+
+      <div class="field txn-grp" data-grp="cloth" hidden><label for="f-metres">Cloth length (metres)</label><input type="text" id="f-metres" inputmode="decimal" placeholder="e.g. 12.5"></div>
+      <div class="field txn-grp" data-grp="cloth" hidden><label for="f-grade">Grade</label><input type="text" id="f-grade" placeholder="e.g. A"></div>
+      <div class="field txn-grp" data-grp="cloth" hidden><label for="f-rate-cloth">Weaving rate (₹ per metre)</label><input type="text" id="f-rate-cloth" inputmode="decimal" placeholder="e.g. 45.50"></div>
+
+      <div class="field txn-grp" data-grp="yarn" hidden><label for="f-qty">Yarn quantity</label><input type="text" id="f-qty" inputmode="decimal" placeholder="e.g. 4"></div>
+      <div class="field txn-grp" data-grp="yarn" hidden><label for="f-unit">Unit</label>
+        <select id="f-unit"><option value="kg">kg</option><option value="hanks">hanks</option></select></div>
+      <div class="field txn-grp" data-grp="yarn" hidden><label for="f-rate-yarn">Yarn rate (₹ per unit)</label><input type="text" id="f-rate-yarn" inputmode="decimal" placeholder="e.g. 300"></div>
+
+      <div class="field txn-grp" data-grp="dividend" hidden><label for="f-pct">Dividend rate (% of share capital) <span class="hint">check your bye-laws &amp; the Act</span></label><input type="text" id="f-pct" inputmode="decimal" placeholder="e.g. 7.5"></div>
+
+      <div class="field"><label for="t-date">Event date</label><input type="date" id="t-date" required></div>
+      <div class="field"><label for="t-note">Note / reference</label><input type="text" id="t-note" placeholder="lot number, voucher"></div>
+      <p class="hint" id="kind-help"></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="txn-save">Record</button>
+        <button class="btn ghost" type="button" id="edit-member">Edit member details</button>
+      </div>
+    </form>
+
+    <h2>Passbook</h2>
+    <p class="hint">The member's full account, newest first. A struck-through row has been reversed; it is kept, never removed.</p>
+    <div class="tablewrap"><table class="board stack" id="passbook"></table></div>
+
+    <h2>Print &amp; export</h2>
+    <p class="hint">The printable passbook is this tool's own layout, not a statutory register — check it against the register your auditor requires.</p>
+    <div class="btnrow">
+      <a class="btn primary" id="open-passbook" target="_blank" rel="noopener">Open printable passbook</a>
+      <a class="btn ghost" id="csv-passbook">Download passbook CSV</a>
+    </div>
+  </section>
+
+  <div class="note">
+    <p>A bookkeeping aid, not a quality or compliance system. Weaving rates, yarn rates and the dividend rate are the society's own figures, entered by you and snapshotted into each entry. The dividend ceiling, reserve and education-fund transfers and the audit your society owes are set by your State (or Multi-State) Cooperative Societies Act, its rules and your bye-laws — this tool does not check them and makes no one compliant. The ledger and all member data stay on this machine; nothing is sent anywhere.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

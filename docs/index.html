@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Weaver Cooperative Member Ledger &amp; Payout · Open MSME</title>
+<meta name="description" content="A free, local tool for a handloom weaver cooperative: an append-only, hash-chained member ledger covering share capital, yarn issued, cloth collected and graded, advances, dividend and net payout, with a printable per-member passbook.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Weaver Cooperative Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Handloom · cooperative society · India</p>
+    <h1>A member account book for a handloom weaver cooperative</h1>
+    <p class="lede">A primary handloom cooperative runs hundreds of weaver accounts across registers that never reconcile: share capital here, yarn issued there, cloth collected and graded somewhere else, advances in a diary. This tool holds them all as one append-only ledger, works out each member's balances and net payout by replaying the entries, and hash-chains the whole book so a figure changed outside the tool is caught.</p>
+    <div class="who">
+      <span class="pill">Primary &amp; apex handloom weaver cooperatives</span>
+      <span class="pill reg">Cooperative Societies Act audit · NHDC yarn supply</span>
+      <span class="pill">One jar, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You add each weaver as a <strong>member</strong> with a membership number. Against that number you record what happens: share capital paid in or refunded, <strong>yarn issued and charged</strong>, <strong>cloth collected</strong> (its length, grade and weaving rate), <strong>cash advances</strong>, <strong>dividend</strong> on share capital, and <strong>payouts</strong>. Entries reference the membership number, never a typed name, so one weaver can never split into two accounts.</p>
+
+    <p><strong>It computes the payout.</strong> Each member has two running balances: <em>share capital</em> (what they hold in the society) and <em>payable</em> — weaving wages and dividend earned, less yarn charged, advances taken and payouts already made. The payable balance is the net amount due to the weaver. Both are derived by replaying the entries, never stored, so a late correction gives exactly the same total as one made in order.</p>
+
+    <p><strong>It is append-only.</strong> An entry is never edited or deleted. A mistake is corrected by a <em>reversal</em> that references and negates the original; both stay visible in the passbook. Everything an amount was computed from — the metres, the grade, the rate, the share base — is snapshotted into the entry, so changing a default rate later can never restate a past wage.</p>
+
+    <p><strong>It is tamper-evident.</strong> Every entry carries a SHA-256 hash of the previous entry's hash plus its own contents, forming a chain. If any saved field is altered outside the tool, or entries are re-ordered or dropped, the tool re-walks the chain on load and names the first entry that no longer reconciles.</p>
+
+    <p><strong>It prints a passbook.</strong> One printable statement per member — the balances, the category totals and every entry with its running balances — plus the same data as CSV. This is the tool's own working layout, not a statutory register.</p>
+
+    <h2>Who it's for</h2>
+    <p>The secretary or clerk of a primary handloom weaver cooperative society, and apex/federation societies that keep member accounts. Typically one person, a shared computer, and no reliable internet — so the tool runs entirely offline and keeps everything in one file on that machine.</p>
+
+    <h2>The rules it implements</h2>
+    <p>Weaving rates, yarn rates and the dividend rate are the <strong>society's own commercial figures</strong>, entered by you — the tool does not supply them. The statutory limits a cooperative is bound by are set by your Act, its rules and your bye-laws; this tool does not check them and makes no one compliant.</p>
+    <div class="tablewrap">
+    <table class="breakdown">
+      <tr><td><strong>Area</strong></td><td><strong>What this tool does</strong></td><td><strong>Source</strong></td></tr>
+      <tr><td>Annual audit of accounts</td><td>Keeps an append-only, hash-chained ledger and a printable passbook to support audit; it does not perform or certify the audit.</td><td>Multi-State Co-operative Societies Act, 2002, s.70 (annual audit). <a href="https://www.indiacode.nic.in/bitstream/123456789/1914/1/aA2002-39.pdf">indiacode.nic.in</a> (accessed 2026-12-29). Your State Act applies if the society is state-registered.</td></tr>
+      <tr><td>Dividend</td><td>Credits a dividend as a percentage of the member's current share capital, at a rate <strong>you enter</strong>; the rate and share base are snapshotted into the entry. The permitted ceiling is not checked.</td><td>Dividend is payable only out of net profits and after the required reserve transfer; the rate limit is prescribed by the Act/rules/bye-laws. MSCS Act, 2002, ss.62–63. <a href="https://www.indiacode.nic.in/bitstream/123456789/1914/1/aA2002-39.pdf">indiacode.nic.in</a> (accessed 2026-12-29).</td></tr>
+      <tr><td>Yarn supplied to weavers</td><td>Records yarn issued and the amount charged to the member; the quantity and rate are entered by you. It does not connect to any scheme portal.</td><td>NHDC Yarn Supply Scheme (part of the National Handloom Development Programme). <a href="https://nhdc.org.in/en/Yarn">nhdc.org.in</a> (accessed 2026-12-29).</td></tr>
+      <tr><td>Reserve &amp; education funds, dividend ceiling</td><td>Not modelled. These are society-level appropriations of net profit, set by your Act/bye-laws — record them in your own books.</td><td>MSCS Act, 2002, s.63 and State Acts; figures vary. <a href="https://www.indiacode.nic.in/bitstream/123456789/1914/1/aA2002-39.pdf">indiacode.nic.in</a> (accessed 2026-12-29).</td></tr>
+      <tr><td>GST</td><td>Not computed. The society must account for GST on its supplies per its registration.</td><td>Account with your tax adviser; no rate is asserted by this tool.</td></tr>
+    </table>
+    </div>
+
+    <h2>A worked example</h2>
+    <p class="note">These figures are made up, to show the shape of a member's account. The tool starts empty; do not copy these numbers.</p>
+    <p>Member <strong>M1, Asha Rao</strong> pays <strong>₹500</strong> share capital. She delivers <strong>50 m</strong> of grade A cloth at <strong>₹45.50/m</strong> — weaving wage ₹2,275.00. The society has issued her <strong>4 kg</strong> of yarn at <strong>₹300/kg</strong> — ₹1,200.00 charged. She has drawn a <strong>₹500</strong> advance. The general body declares a <strong>7.5%</strong> dividend — ₹37.50 on her ₹500 of shares.</p>
+    <p>Net payable = 2,275.00 + 37.50 − 1,200.00 − 500.00 = <strong>₹612.50</strong>. The society pays her ₹600; her passbook then shows ₹12.50 still due, and her share capital unchanged at ₹500.</p>
+
+    <h2>Install and run</h2>
+    <p>You need Java 21 or newer. Build the single jar and run it; it opens a local web page and makes no outbound connection.</p>
+    <pre tabindex="0"><code>mvn -q clean package
+java -jar target/weaver-cooperative-member-ledger-payout.jar
+# then open http://127.0.0.1:8080/
+# choose where the ledger file lives:
+java -jar target/weaver-cooperative-member-ledger-payout.jar -addr 127.0.0.1:8080 -data ./society-ledger.json</code></pre>
+    <p>All members and entries are stored in that one JSON file. Only the people who can read that file on that machine can read the members' accounts; keep it where your other member records are kept, and back it up.</p>
+
+    <h2>Scope and accuracy — what it does <em>not</em> do</h2>
+    <ul>
+      <li>It is a bookkeeping aid, <strong>not a compliance or audit system</strong>, and it does not make the society or any member compliant, audited or certified.</li>
+      <li>It does <strong>not</strong> know the lawful dividend ceiling, reserve or education-fund percentages, or the audit classification — these are user judgement under your Act and bye-laws.</li>
+      <li>It does <strong>not</strong> compute GST, income tax or any statutory deduction.</li>
+      <li>The printable passbook is <strong>this tool's own layout</strong>, to be checked against the register your auditor requires before it is relied on.</li>
+      <li>It syncs nothing between machines. The ledger lives in one file on one computer.</li>
+    </ul>
+
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free, local, open-source tools for micro and small businesses. MIT licensed.</p>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
