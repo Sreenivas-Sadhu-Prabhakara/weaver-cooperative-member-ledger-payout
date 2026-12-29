@@ -98,3 +98,6 @@ table.board tr.reversal td { color: var(--ink-3); }
 }
 
 .note.bad { border-left-color: var(--bad); color: var(--bad); }
+
+#data-file { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { #data-file { display: none; } }
